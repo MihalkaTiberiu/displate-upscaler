@@ -1,0 +1,42 @@
+name: Build Windows app
+
+# Optional. You do not need GitHub to use this app.
+# On the Windows PC, double-click "Build Windows App.bat" instead.
+# This file runs only if the project is on GitHub and someone starts it,
+# or when a version tag such as v1.0.0 is pushed.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-dev.txt -r requirements-build.txt
+
+      - name: Test
+        run: python -m pytest
+
+      - name: Build
+        run: python -m PyInstaller --noconfirm DisplateUpscaler.spec
+
+      - name: Zip
+        run: Compress-Archive -Path dist\DisplateUpscaler -DestinationPath DisplateUpscaler-windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DisplateUpscaler-windows
+          path: DisplateUpscaler-windows.zip
+          if-no-files-found: error

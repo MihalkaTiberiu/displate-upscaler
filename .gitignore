@@ -1,0 +1,29 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# PyInstaller and local builds. Build the exe on Windows; do not commit it.
+dist/
+build/
+releases/*.zip
+
+# Real-ESRGAN ncnn binary and model weights. The app downloads these.
+engine/
+
+# Generated print files, caches, and the engine download
+output/
+outputs/
+crash-log.txt
+download.zip
+download.zip.partial
+*.log
+
+.DS_Store

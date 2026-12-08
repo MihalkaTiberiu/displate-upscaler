@@ -1,0 +1,19 @@
+Displate Upscaler
+
+1. Unzip this whole folder to D:\DisplateUpscaler
+   Keep every file together. Do not move only the .exe.
+2. Double-click DisplateUpscaler.exe
+3. If Windows says it protected your PC, click More info, then Run anyway.
+4. You do not need to install Python.
+
+If an engine folder is already next to the old program, leave it there.
+Replace DisplateUpscaler.exe and the _internal folder only.
+
+The first time a picture needs enlarging and the engine folder is missing,
+the app downloads a free graphics-card upscaler (about 45 MB) into that
+folder. Put the program on D: if you can.
+
+Your original pictures are not changed, and they are not uploaded.
+
+Displate can still reject a picture that was enlarged by software. Generating
+the artwork already large, in a tall 5:7 shape, is the safer route.
